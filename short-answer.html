@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字通信系统｜简答题练习</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#4968d8;--soft:#eef2ff;--good:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#eef2ff 0%,#f8fafc 48%,#eef6ff 100%);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.65}
+main{max-width:900px;margin:0 auto;padding:28px 18px 56px}
+header{margin-bottom:22px}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em}
+h1{font-size:clamp(25px,5vw,36px);margin:5px 0 6px}
+.sub{color:var(--muted);margin:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+button{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:11px;font-size:14px;font-weight:650;cursor:pointer}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button:hover{filter:brightness(.97);transform:translateY(-1px)}
+.progress{height:8px;background:#e5eaf5;border-radius:99px;overflow:hidden;margin:10px 0 5px}
+.progress>div{height:100%;width:0;background:var(--accent);transition:width .2s}
+.progress-label{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 24px rgba(31,45,80,.055)}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.num{font-size:12px;font-weight:750;color:var(--accent);background:var(--soft);padding:5px 9px;border-radius:8px}
+.topic{font-size:12px;color:var(--muted)}
+h2{font-size:19px;line-height:1.5;margin:8px 0 15px}
+textarea{width:100%;min-height:118px;resize:vertical;border:1px solid #cbd5e1;border-radius:12px;padding:13px;font:inherit;font-size:15px;outline:none;background:#fcfdff}
+textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #4968d81c}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.answer{display:none;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-top:14px}
+.answer.show{display:block}
+.answer h3{font-size:14px;margin:0 0 7px;color:var(--accent)}
+.answer p{margin:0 0 10px}
+.keywords{font-size:13px;color:var(--muted)}
+.selfcheck{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.selfcheck label{display:block;font-size:14px;margin:7px 0;color:#334155}
+.selfcheck input{accent-color:var(--accent);margin-right:7px}
+.done{color:var(--good);font-size:13px;font-weight:700;margin-left:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+@media(max-width:560px){main{padding:20px 12px 40px}.card{padding:17px}.toolbar button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">通信原理 · 期末复习</div>
+  <h1>数字通信系统简答题练习</h1>
+  <p class="sub">先独立作答，再展开参考答案。可反复练习、打乱题目顺序并清空答案。</p>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="progress-label" id="progressText">已完成自查 0 / 4 题</div>
+</header>
+
+<div class="toolbar">
+  <button class="primary" onclick="shuffleQuestions()">打乱题目顺序</button>
+  <button onclick="toggleAll()">展开 / 收起全部答案</button>
+  <button onclick="resetAll()">清空作答与自查</button>
+</div>
+
+<section id="questions"></section>
+
+<footer>建议：每题先用自己的话写出关键词，再对照参考答案补全。</footer>
+</main>
+<script>
+const bank = [
+ {id:1,topic:"同步技术",q:"数字通信系统中，同步有哪些类型？不同类型同步的作用分别是什么？",
+  answer:"数字通信系统中的同步主要有四种：<br>1. <b>载波同步：</b>提供同频同相的本地载波，实现相干解调。<br>2. <b>位同步：</b>确定最佳抽样判决时刻。<br>3. <b>群同步（帧同步）：</b>确定每组信息的起止位置。<br>4. <b>网同步：</b>保证通信网中各节点的时钟协调一致。",
+  keys:["载波同步：同频同相、本地载波、相干解调","位同步：确定最佳抽样判决时刻","群同步/帧同步：确定信息分组或帧的起止位置","网同步：各节点时钟协调一致"]},
+ {id:2,topic:"调制",q:"何谓调制？调制在通信系统中的作用是什么？",
+  answer:"<b>调制：</b>用基带信号控制载波的某个参数（振幅、频率或相位），使载波随基带信号变化的过程。<br><b>作用：</b><br>1. 将基带信号搬移到适合信道传输的频段。<br>2. 减小天线尺寸，便于无线传输。<br>3. 实现频分复用，提高信道利用率。<br>4. 改善系统的抗干扰性能。",
+  keys:["定义：基带信号控制载波参数","参数：振幅、频率或相位","频谱搬移，适合信道传输","减小天线尺寸、便于无线传输","频分复用、提高信道利用率；可改善抗干扰性能"]},
+ {id:3,topic:"随机信号分析",q:"获取相关函数与功率谱密度的意义分别是什么？",
+  answer:"<b>相关函数：</b>描述信号在不同时刻取值之间的相关程度，反映信号的时域特性。<br><b>功率谱密度：</b>描述信号功率随频率的分布情况，反映信号的频域特性。<br>两者关系：自相关函数与功率谱密度互为傅里叶变换。",
+  keys:["相关函数：不同时刻信号取值的相关程度","相关函数反映时域特性","功率谱密度：功率随频率的分布","功率谱密度反映频域特性","自相关函数与功率谱密度互为傅里叶变换"]},
+ {id:4,topic:"信道特性",q:"随参信道具有什么特性？对信号传输会带来什么样的影响？",
+  answer:"<b>特性：</b><br>1. 信号衰减随时间随机变化。<br>2. 信号传播时延随时间随机变化。<br>3. 存在多径传播现象。<br><b>影响：</b>产生信号衰落、频率选择性衰落和波形失真，可能引起码间串扰，增大误码率。",
+  keys:["衰减随机变化","传播时延随机变化","多径传播","信号衰落、频率选择性衰落或波形失真","可能产生码间串扰，增大误码率"]}
+];
+let order=[...bank], openAll=false;
+function render(){
+ const root=document.getElementById('questions');
+ root.innerHTML=order.map((item,i)=>`
+ <article class="card" data-id="${item.id}">
+  <div class="qtop"><span class="num">第 ${i+1} 题</span><span class="topic">${item.topic}</span></div>
+  <h2>${item.q}</h2>
+  <textarea aria-label="第${i+1}题作答" placeholder="在这里写下你的答案……" id="response-${item.id}"></textarea>
+  <div class="actions">
+   <button class="primary" onclick="toggleAnswer(${item.id})">查看参考答案</button>
+   <button onclick="clearOne(${item.id})">清空本题</button>
+   <span class="done" id="done-${item.id}"></span>
+  </div>
+  <div class="answer" id="answer-${item.id}">
+   <h3>参考答案</h3><p>${item.answer}</p>
+   <div class="selfcheck"><b>自查关键词</b>
+    ${item.keys.map((k,j)=>`<label><input type="checkbox" class="check" data-id="${item.id}" onchange="updateProgress()"> ${k}</label>`).join('')}
+   </div>
+  </div>
+ </article>`).join('');
+ updateProgress();
+}
+function toggleAnswer(id){
+ const el=document.getElementById('answer-'+id);
+ el.classList.toggle('show');
+}
+function toggleAll(){
+ openAll=!openAll;
+ order.forEach(x=>document.getElementById('answer-'+x.id).classList.toggle('show',openAll));
+}
+function updateProgress(){
+ let count=0;
+ order.forEach(x=>{
+  const checks=[...document.querySelectorAll('.check[data-id="'+x.id+'"]')];
+  const done=checks.length>0 && checks.every(c=>c.checked);
+  if(done) count++;
+  document.getElementById('done-'+x.id).textContent=done?'✓ 自查完成':'';
+ });
+ document.getElementById('progressBar').style.width=(count/4*100)+'%';
+ document.getElementById('progressText').textContent=`已完成自查 ${count} / 4 题`;
+}
+function clearOne(id){
+ const t=document.getElementById('response-'+id); if(t)t.value='';
+ document.querySelectorAll('.check[data-id="'+id+'"]').forEach(c=>c.checked=false);
+ document.getElementById('answer-'+id).classList.remove('show');
+ updateProgress();
+}
+function resetAll(){
+ if(!confirm('确定清空四道题的作答和自查记录吗？')) return;
+ order.forEach(x=>clearOne(x.id));
+}
+function shuffleQuestions(){
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+ render();
+}
+render();
+</script>
+</body>
+</html>
